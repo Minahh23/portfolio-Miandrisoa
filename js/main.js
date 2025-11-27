@@ -14,28 +14,34 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Contact form simple client-side validation + feedback
+  // Contact form client-side validation + Formspree integration
   const form = document.getElementById('contactForm');
   const feedback = document.getElementById('formFeedback');
   if (form) {
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
       const name = form.elements['name'].value.trim();
       const email = form.elements['email'].value.trim();
       const message = form.elements['message'].value.trim();
 
       if (!name || !email || !message) {
+        e.preventDefault();
         showFeedback('Please complete all fields before sending.', true);
         return;
       }
 
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        e.preventDefault();
         showFeedback('Please provide a valid email address.', true);
         return;
       }
 
-      // Simulate success (replace with actual POST to server or service)
-      showFeedback('Thanks — your message was sent (demo).', false);
+      // Allow form to submit to Formspree
+      showFeedback('Sending...', false);
+    });
+
+    // Listen for form submission success/error via Formspree redirect
+    form.addEventListener('formspree-submit', function () {
+      showFeedback('Thanks — your message was sent!', false);
       form.reset();
     });
   }
